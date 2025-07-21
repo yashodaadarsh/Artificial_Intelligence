@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean id="alien" class="org.adarsh.Alien" scope="prototype" autowire="byType"> <!-- scope=prototype creates new object when getBean method is called-->
+<!--        autowire byName automatically wires the variable name and id name-->
+
+
+<!--        setter injections   -->
+<!--        <property name="age" value="21"></property>-->
+<!--        here name is the variable name . It assigns value with the help of setter-->
+<!--        <property name="laptop" ref="laptop" ></property>-->
+
+<!--        construction-injections     -->
+<!--        <constructor-arg type="org.adarsh.Laptop" ref="laptop"/>-->
+<!--        <constructor-arg type="int" value="21"/>-->
+
+<!--        we can use index if confusion is their with type ( ex :- int ) -->
+<!--            <constructor-arg index="0" ref="laptop"/>-->
+<!--            <constructor-arg index="1" value="21"/>-->
+
+<!--        we can use the name -->
+<!--            <constructor-arg name="laptop" ref="laptop"/>-->
+<!--            <constructor-arg name="age" value="21"/>-->
+
+
+<!--        Note :- when we have compulsary values use the construction-arg and when we have optional values use the setter injection-->
+
+
+        <property name="age" value="21"/>
+<!--        <property name="com" ref="laptop"/> Autowire using byName-->
+
+<!--        we can autowire this autowire = byType-->
+
+
+        <property name="com">
+<!--            inner bean-->
+            <bean id="com" class="org.adarsh.Laptop"  primary="true">
+
+            </bean>
+
+        </property>
+
+    </bean>
+
+<!--    <bean id="com" class="org.adarsh.Laptop"  primary="true">-->
+<!--    </bean>-->
+
+    <bean id="com1" class="org.adarsh.Desktop" lazy-init="true">
+<!--        lazy-init = true . Means that the object is created only when needed .-->
+<!--It created singleton object by the first object is created only when it needed-->
+    </bean>
+
+</beans>

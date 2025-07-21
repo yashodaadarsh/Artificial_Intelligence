@@ -1,0 +1,25 @@
+<hibernate-configuration xmlns="http://www.hibernate.org/xsd/orm/cfg">
+    <session-factory>
+        <!--        loading the driver-->
+        <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+        <!--        database url-->
+        <property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/telusko</property>
+        <property name="hibernate.connection.username">postgres</property>
+        <property name="hibernate.connection.password">chary</property>
+
+        <!--        giving freedom to create table for hibernate-->
+        <!--        hibernate mapping to data defination language - > hbm2ddl-->
+        <property name="hibernate.hbm2ddl.auto">create</property>
+
+        <!--        property to see the query behind it is firing-->
+        <property name="hibernate.show_sql">true</property>
+
+        <!--        To see the query in formated way-->
+<!--        <property name="hibernate.format_sql">true</property>-->
+
+        <!--        mentioning the dialect for the dbms. Since all the sql are not have same sql queries. Ex:- varchar for mysql and text for postgresql.-->
+        <!--        To avoid it we need to specifty the dialect. It is not compulsary if we encounter any problem we need to mention it-->
+        <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+    </session-factory>
+
+</hibernate-configuration>

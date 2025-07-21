@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    networks:
+      test-network:
+  db:
+    image: postgres:latest
+    container_name: postgres
+    environment:
+      POSTGRES_USER: adarsh
+      POSTGRES_PASSWORD: chary
+      POSTGRES_DB: studentdb
+    ports:
+      - "5433:5432"
+    networks:
+      test-network:
+    volumes:
+      - docker-postgres:/var/lib/postgresql/data
+
+volumes:
+   docker-postgres:
+
+networks:
+  test-network:
+    driver: bridge
